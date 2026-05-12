@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "author": "Nathan Arrais",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -10.8,
+      "left": -40.2,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -96,
+      "left": 252,
+      "attrs": { "temperature": "24", "humidity": "58" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3.2", "dht1:VCC", "red", [ "h120", "v-80" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h332.72", "v-200.88" ] ],
+    [ "esp:4", "dht1:SDA", "green", [ "h88", "v68.22", "h223.62" ] ]
+  ],
+  "dependencies": {}
+}
